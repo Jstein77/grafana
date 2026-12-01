@@ -168,6 +168,23 @@ describe('SharedPreferencesFunctional', () => {
     });
   });
 
+  it('saves the SpaceX AI theme preference', async () => {
+    const capture = captureRequests();
+    const { user } = await setup();
+
+    await user.type(await screen.findByRole('combobox', { name: /Interface theme/ }), 'SpaceX');
+    await user.click(await screen.findByRole('option', { name: 'SpaceX AI' }));
+
+    await user.click(screen.getByText('Save preferences'));
+
+    const requests = await capture;
+    const newPreferences = await getPrefsUpdateRequest(requests);
+
+    expect(newPreferences).toMatchObject({
+      spec: { theme: 'spacexai' },
+    });
+  });
+
   it('saves the users default preferences', async () => {
     const capture = captureRequests();
     const { user } = await setup();
