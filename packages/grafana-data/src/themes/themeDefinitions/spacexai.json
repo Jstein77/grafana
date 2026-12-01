@@ -1,0 +1,54 @@
+{
+  "name": "SpaceX AI",
+  "id": "spacexai",
+  "colors": {
+    "mode": "dark",
+    "border": {
+      "weak": "rgba(255, 255, 255, 0.08)",
+      "medium": "rgba(255, 255, 255, 0.16)",
+      "strong": "rgba(255, 255, 255, 0.28)"
+    },
+    "text": {
+      "primary": "#F5F5F5",
+      "secondary": "rgba(245, 245, 245, 0.72)",
+      "disabled": "rgba(245, 245, 245, 0.45)",
+      "link": "#FF5A1F",
+      "maxContrast": "#FFFFFF"
+    },
+    "primary": {
+      "main": "#FF5A1F"
+    },
+    "accent": {
+      "main": "#FF5A1F"
+    },
+    "secondary": {
+      "main": "#1A1A1A",
+      "text": "rgba(245, 245, 245, 0.72)",
+      "border": "rgba(255, 255, 255, 0.10)"
+    },
+    "background": {
+      "canvas": "#000000",
+      "page": "#050505",
+      "primary": "#0B0B0B",
+      "secondary": "#141414",
+      "elevated": "#141414"
+    },
+    "action": {
+      "hover": "rgba(255, 90, 31, 0.14)",
+      "selected": "rgba(255, 90, 31, 0.10)",
+      "selectedBorder": "#FF5A1F",
+      "focus": "rgba(255, 90, 31, 0.18)",
+      "hoverOpacity": 0.08,
+      "disabledText": "rgba(245, 245, 245, 0.45)",
+      "disabledBackground": "rgba(255, 255, 255, 0.06)",
+      "disabledOpacity": 0.38
+    },
+    "gradients": {
+      "brandHorizontal": "linear-gradient(270deg, #FF5A1F 0%, #E10600 100%)",
+      "brandVertical": "linear-gradient(0.01deg, #FF5A1F 0.01%, #E10600 99.99%)"
+    },
+    "contrastThreshold": 3,
+    "hoverFactor": 0.05,
+    "tonalOffset": 0.2
+  }
+}
