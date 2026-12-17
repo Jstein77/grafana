@@ -7,6 +7,7 @@ import { Fragment, type PropsWithChildren } from 'react';
 import * as React from 'react';
 import { Provider } from 'react-redux';
 // eslint-disable-next-line no-restricted-imports
+// eslint-disable-next-line no-restricted-imports -- v5 Router is required until CompatRouter is replaced
 import { Router } from 'react-router-dom';
 import { CompatRouter } from 'react-router-dom-v5-compat';
 import { getGrafanaContextMock } from 'test/mocks/getGrafanaContextMock';
