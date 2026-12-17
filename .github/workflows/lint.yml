@@ -1,5 +1,6 @@
 # Fast Prettier check on files changed in a PR. No yarn install — meant for
 # self-healing CI demos. Fieldsphere CI stays a separate banner-contract job.
+# The Go job runs only loggercheck: the full golangci-lint suite is not run in this fork.
 name: Lint
 
 on:
@@ -51,3 +52,27 @@ jobs:
           echo "Checking ${#existing[@]} file(s):"
           printf '  %s\n' "${existing[@]}"
           npx --yes prettier@3.6.2 --check -- "${existing[@]}"
+
+  go-loggercheck:
+    name: Go loggercheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@1e7e51e771db61008b38414a730f564565cf7c20 # v9.2.0
+        with:
+          version: v2.12.2
+          install-mode: binary
+          install-only: true
+      - name: Run loggercheck
+        run: |
+          set -euo pipefail
+          golangci-lint run --config .golangci.yml --enable-only loggercheck \
+            $(./scripts/go-workspace/golangci-lint-includes.sh)
