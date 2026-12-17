@@ -74,6 +74,15 @@ const baseImportConfig = {
       importNames: ['useObservable'],
       message: 'react-use is being phased out. Import useObservable from @grafana/data/unstable instead.',
     },
+    {
+      name: 'react-router-dom',
+      message: 'Import from react-router-dom-v5-compat instead. React Router v5 APIs are being removed.',
+    },
+    {
+      // In core, the bare "react-router" package resolves to v5.
+      name: 'react-router',
+      message: 'Import from react-router-dom-v5-compat instead. React Router v5 APIs are being removed.',
+    },
   ],
 };
 
