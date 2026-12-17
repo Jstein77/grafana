@@ -976,6 +976,9 @@ export const versionedComponents = {
     container: {
       '13.2.0': 'data-testid Environment banner',
     },
+    dismissButton: {
+      '13.2.0': 'data-testid Environment banner dismiss',
+    },
   },
   TransformTab: {
     content: {

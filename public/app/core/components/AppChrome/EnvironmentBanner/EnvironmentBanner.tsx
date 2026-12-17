@@ -38,6 +38,7 @@ export function EnvironmentBanner() {
       // A warning Alert defaults to role="alert"; this is informational, so announce it politely.
       role="status"
       data-testid={selectors.components.EnvironmentBanner.container}
+      closeButtonTestId={selectors.components.EnvironmentBanner.dismissButton}
       title={t('environment-banner.title', 'Non-production environment')}
       onRemove={onDismiss}
     >
