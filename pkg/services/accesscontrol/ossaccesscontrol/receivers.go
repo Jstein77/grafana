@@ -110,7 +110,7 @@ func (r ReceiverPermissionsService) SetDefaultPermissions(ctx context.Context, o
 	}
 
 	if _, err := r.SetPermissions(ctx, orgID, resourceId, permissions...); err != nil {
-		r.log.Error("Could not set default permissions", "receiver_uid", uid, "resource_id", resourceId, "id", "error", err)
+		r.log.Error("Could not set default permissions", "receiver_uid", uid, "resource_id", resourceId, "error", err)
 	}
 
 	if clearCache {

@@ -390,7 +390,7 @@ func (s ssoSettingsSecret) reEncryptSecretsInMap(ctx context.Context, m map[stri
 					reencrypted, err = encryptionSrv.Encrypt(ctx, decrypted, secretKey)
 				}
 				if err != nil {
-					logger.Warn("Could not re-encrypt SSO settings secret", "id", "field", k, "error", err)
+					logger.Warn("Could not re-encrypt SSO settings secret", "field", k, "error", err)
 					return nil, err
 				}
 

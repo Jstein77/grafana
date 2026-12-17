@@ -23,6 +23,7 @@ linters:
     - gosec
     - govet
     - ineffassign
+    - loggercheck
     - misspell
     - nakedret
     - prealloc
@@ -194,6 +195,23 @@ linters:
               desc: pkg/storage/unified/resource is not allowed to import grafana core
     exhaustive:
       default-signifies-exhaustive: true
+    loggercheck:
+      kitlog: false
+      klog: false
+      logr: false
+      slog: false
+      zap: false
+      require-string-key: false
+      no-printf-like: true
+      rules:
+        - (github.com/grafana/grafana/pkg/infra/log.Logger).Debug
+        - (github.com/grafana/grafana/pkg/infra/log.Logger).Info
+        - (github.com/grafana/grafana/pkg/infra/log.Logger).Warn
+        - (github.com/grafana/grafana/pkg/infra/log.Logger).Error
+        - (*github.com/grafana/grafana/pkg/infra/log.ConcreteLogger).Debug
+        - (*github.com/grafana/grafana/pkg/infra/log.ConcreteLogger).Info
+        - (*github.com/grafana/grafana/pkg/infra/log.ConcreteLogger).Warn
+        - (*github.com/grafana/grafana/pkg/infra/log.ConcreteLogger).Error
     gocritic:
       enabled-checks:
         - ruleguard
