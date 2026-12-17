@@ -27,6 +27,8 @@ export interface Props extends HTMLAttributes<HTMLDivElement> {
   topSpacing?: number;
   /** Custom action element rendered in the alert's button area, independently from the dismiss button. */
   action?: ReactNode;
+  /** Test id for the dismiss button. Defaults to the generic Alert close button selector. */
+  closeButtonTestId?: string;
 }
 
 /**
@@ -47,6 +49,7 @@ export const Alert = React.forwardRef<HTMLDivElement, Props>(
       className,
       severity = 'error',
       action,
+      closeButtonTestId = selectors.components.Alert.closeButton,
       ...restProps
     },
     ref
@@ -95,7 +98,13 @@ export const Alert = React.forwardRef<HTMLDivElement, Props>(
             <Stack alignItems="center" wrap="wrap">
               {action}
               {onRemove && buttonContent && (
-                <Button aria-label={closeLabel} variant="secondary" onClick={onRemove} type="button">
+                <Button
+                  aria-label={closeLabel}
+                  data-testid={closeButtonTestId}
+                  variant="secondary"
+                  onClick={onRemove}
+                  type="button"
+                >
                   {buttonContent}
                 </Button>
               )}
@@ -106,6 +115,7 @@ export const Alert = React.forwardRef<HTMLDivElement, Props>(
             <div className={styles.close}>
               <Button
                 aria-label={closeLabel}
+                data-testid={closeButtonTestId}
                 icon="times"
                 onClick={onRemove}
                 type="button"

@@ -147,7 +147,6 @@ export function AppChrome({ children }: Props) {
     >
       {!state.chromeless && (
         <>
-          <EnvironmentBanner />
           <LinkButton
             className={styles.skipLink}
             href="#pageContent"
@@ -199,6 +198,8 @@ export function AppChrome({ children }: Props) {
             tabIndex={-1}
             ref={fullscreenWorkspaceFeatureFlagEnabled ? portalHostRef : undefined}
           >
+            {/* Rendered inside <main> because the top nav and docked menu are fixed-position and would cover it. */}
+            {!state.chromeless && <EnvironmentBanner />}
             {!fullscreenWorkspaceFeatureFlagEnabled && children}
           </main>
           {!state.chromeless &&

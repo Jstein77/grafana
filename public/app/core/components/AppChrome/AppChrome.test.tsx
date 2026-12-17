@@ -150,6 +150,27 @@ describe('AppChrome', () => {
     });
   });
 
+  describe('environment banner', () => {
+    const originalEnv = config.buildInfo.env;
+
+    beforeEach(() => {
+      window.localStorage.clear();
+      config.buildInfo.env = 'development';
+    });
+
+    afterEach(() => {
+      config.buildInfo.env = originalEnv;
+      window.localStorage.clear();
+    });
+
+    it('renders inside the main content area so the fixed top nav does not cover it', async () => {
+      setup(<Page navId="child1">Children</Page>);
+
+      const banner = await screen.findByRole('status', { name: /non-production environment/i });
+      expect(document.getElementById('pageContent')).toContainElement(banner);
+    });
+  });
+
   describe('scopes dashboard drawer padding', () => {
     beforeEach(() => {
       mockUseScopes.mockReturnValue({
