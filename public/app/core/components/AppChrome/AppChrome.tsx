@@ -18,7 +18,7 @@ import { ScopesDashboards } from 'app/features/scopes/dashboards/ScopesDashboard
 
 import { AppChromeMenu } from './AppChromeMenu';
 import { type AppChromeService, DOCKED_LOCAL_STORAGE_KEY } from './AppChromeService';
-import { EnvironmentBanner } from './EnvironmentBanner/EnvironmentBanner';
+import { ENVIRONMENT_BANNER_HEIGHT_VAR, EnvironmentBanner } from './EnvironmentBanner/EnvironmentBanner';
 import {
   ExtensionSidebar,
   MAX_EXTENSION_SIDEBAR_WIDTH,
@@ -86,6 +86,7 @@ export function AppChrome({ children }: Props) {
   const isSmallScreen = !useMediaQueryMinWidth('sm');
 
   useResponsiveDockedMegaMenu(chrome);
+  const environmentBannerRef = useEnvironmentBannerHeight(state.chromeless);
   useMegaMenuFocusHelper(state.megaMenuOpen, state.megaMenuDocked);
 
   const contentClass = cx({
@@ -147,7 +148,6 @@ export function AppChrome({ children }: Props) {
     >
       {!state.chromeless && (
         <>
-          <EnvironmentBanner />
           <LinkButton
             className={styles.skipLink}
             href="#pageContent"
@@ -162,6 +162,9 @@ export function AppChrome({ children }: Props) {
             <MegaMenu className={styles.dockedMegaMenu} onClose={() => chrome.setMegaMenuOpen(false)} />
           )}
           <header className={cx(styles.topNav, menuDockedAndOpen && styles.topNavMenuDocked)}>
+            <div ref={environmentBannerRef}>
+              <EnvironmentBanner />
+            </div>
             <SingleTopBar
               sectionNav={state.sectionNav.node}
               pageNav={state.pageNav}
@@ -250,6 +253,35 @@ export function AppChrome({ children }: Props) {
 }
 
 /**
+ * The environment banner sits inside the fixed header, so everything offset by the header height must also be
+ * offset by the banner height. It is published as a CSS variable rather than React state so resizing or dismissing
+ * the banner does not re-render the whole chrome.
+ */
+function useEnvironmentBannerHeight(chromeless: boolean | undefined) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) {
+      return;
+    }
+
+    const rootStyle = document.documentElement.style;
+    const observer = new ResizeObserver(() => {
+      rootStyle.setProperty(ENVIRONMENT_BANNER_HEIGHT_VAR, `${node.offsetHeight}px`);
+    });
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      rootStyle.removeProperty(ENVIRONMENT_BANNER_HEIGHT_VAR);
+    };
+  }, [chromeless]);
+
+  return ref;
+}
+
+/**
  * When having docked mega menu we automatically undock it on smaller screens
  */
 function useResponsiveDockedMegaMenu(chrome: AppChromeService) {
@@ -279,7 +311,7 @@ const getStyles = (theme: GrafanaTheme2, headerLevels: number, headerHeight: num
       label: 'page-content',
       display: 'flex',
       flexDirection: 'column',
-      paddingTop: headerLevels * headerHeight,
+      paddingTop: `calc(${headerLevels * headerHeight}px + var(${ENVIRONMENT_BANNER_HEIGHT_VAR}, 0px))`,
       flexGrow: 1,
       height: 'auto',
     }),
@@ -367,14 +399,14 @@ const getStyles = (theme: GrafanaTheme2, headerLevels: number, headerHeight: num
       // the `Resizeable` component overrides the needed `position` and `height`
       // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
       position: 'fixed !important' as 'fixed',
-      top: headerHeight,
+      top: `calc(${headerHeight}px + var(${ENVIRONMENT_BANNER_HEIGHT_VAR}, 0px))`,
       bottom: 0,
       zIndex: theme.zIndex.navbarFixed + 1,
       right: 0,
     }),
     sidebarContainerFloating: css({
       position: 'fixed',
-      top: headerLevels * headerHeight,
+      top: `calc(${headerLevels * headerHeight}px + var(${ENVIRONMENT_BANNER_HEIGHT_VAR}, 0px))`,
       bottom: 0,
       left: 0,
       right: 0,

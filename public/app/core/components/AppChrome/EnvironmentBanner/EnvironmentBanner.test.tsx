@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { selectors } from '@grafana/e2e-selectors';
 import { config } from '@grafana/runtime';
 
 import { ENVIRONMENT_BANNER_DISMISSED_KEY, EnvironmentBanner, shouldShowEnvironmentBanner } from './EnvironmentBanner';
@@ -37,6 +38,8 @@ describe('EnvironmentBanner', () => {
 
     expect(screen.getByRole('status', { name: /non-production environment/i })).toBeInTheDocument();
     expect(screen.getByText(/do not use this instance for production changes/i)).toBeInTheDocument();
+    expect(screen.getByTestId(selectors.components.EnvironmentBanner.container)).toBeInTheDocument();
+    expect(screen.getByTestId(selectors.components.EnvironmentBanner.dismissButton)).toBeInTheDocument();
   });
 
   it('does not render in production', () => {
