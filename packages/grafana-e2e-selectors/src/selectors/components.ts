@@ -968,6 +968,14 @@ export const versionedComponents = {
     alertV2: {
       [MIN_GRAFANA_VERSION]: (severity: string) => `data-testid Alert ${severity}`,
     },
+    closeButton: {
+      '13.2.0': 'data-testid Alert close button',
+    },
+  },
+  EnvironmentBanner: {
+    container: {
+      '13.2.0': 'data-testid Environment banner',
+    },
   },
   TransformTab: {
     content: {

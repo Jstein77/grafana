@@ -95,7 +95,13 @@ export const Alert = React.forwardRef<HTMLDivElement, Props>(
             <Stack alignItems="center" wrap="wrap">
               {action}
               {onRemove && buttonContent && (
-                <Button aria-label={closeLabel} variant="secondary" onClick={onRemove} type="button">
+                <Button
+                  aria-label={closeLabel}
+                  data-testid={selectors.components.Alert.closeButton}
+                  variant="secondary"
+                  onClick={onRemove}
+                  type="button"
+                >
                   {buttonContent}
                 </Button>
               )}
@@ -106,6 +112,7 @@ export const Alert = React.forwardRef<HTMLDivElement, Props>(
             <div className={styles.close}>
               <Button
                 aria-label={closeLabel}
+                data-testid={selectors.components.Alert.closeButton}
                 icon="times"
                 onClick={onRemove}
                 type="button"
