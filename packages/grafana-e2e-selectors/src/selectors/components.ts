@@ -1099,6 +1099,14 @@ export const versionedComponents = {
       '9.5.0': 'data-testid Nav menu item',
     },
   },
+  EnvironmentBanner: {
+    container: {
+      '13.2.0': 'data-testid EnvironmentBanner container',
+    },
+    dismissButton: {
+      '13.2.0': 'data-testid EnvironmentBanner dismiss-button',
+    },
+  },
   NavToolbar: {
     container: {
       '9.4.0': 'data-testid Nav toolbar',
